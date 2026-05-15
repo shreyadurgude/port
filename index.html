@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya Durgude | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --p-blue: #d1e8e4; --p-pink: #f7d9d9; 
+            --p-text: #6d6875; --p-heading: #b5838d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #fdf6f0; color: var(--p-text); line-height: 1.6; }
+        
+        section { padding: 40px 10%; }
+        .flex { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+        
+        .hero-left { flex: 1.5; }
+        .hero-left h1 { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 3.5rem; color: var(--p-heading); 
+            margin-bottom: 10px; font-weight: bold;
+        }
+
+        .quote { 
+            font-style: italic; color: #a5a5a5; 
+            border-left: 4px solid var(--p-pink); 
+            padding-left: 15px; margin-bottom: 20px; 
+        }
+
+        .hero-right { 
+            flex: 1; text-align: center; background: white; 
+            padding: 30px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+        .pfp { width: 200px; height: 200px; border-radius: 50%; border: 8px solid var(--p-blue); object-fit: cover; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; }
+        .skill { background: white; padding: 15px; border-radius: 15px; text-align: center; font-weight: 600; border-bottom: 4px solid var(--p-blue); }
+
+        /* Certificate category label */
+        .cert-category { 
+            font-size: 1rem; font-weight: 700; 
+            color: var(--p-heading); 
+            margin: 30px 0 15px; 
+            border-left: 4px solid var(--p-pink); 
+            padding-left: 12px; 
+        }
+
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
+        .cert-item { text-align: center; text-decoration: none; color: inherit; }
+        .cert-thumb { background: #fff; padding: 8px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; display: block; }
+        .cert-thumb:hover { transform: translateY(-5px); border: 2px solid var(--p-pink); }
+        .cert-thumb img { width: 100%; border-radius: 10px; display: block; }
+        .cert-name { display: block; margin-top: 8px; font-size: 0.8rem; font-weight: 600; color: var(--p-heading); }
+
+        /* Modal Viewer */
+        .modal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 100; backdrop-filter: blur(5px); }
+        .modal img { max-width: 90%; max-height: 80%; border: 8px solid white; border-radius: 15px; }
+        .modal:target { display: flex; }
+        .close { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; text-decoration: none; }
+
+        /* Contact Section */
+        .contact { background: var(--p-pink); border-radius: 40px; text-align: center; color: white; padding: 60px 10%; margin-top: 40px; }
+        .contact h2 { margin-bottom: 20px; font-size: 1.8rem; }
+
+        /* Contact Form */
+        .contact-form { 
+            display: inline-flex; flex-direction: column; gap: 12px; 
+            width: 100%; max-width: 420px; 
+            background: white; padding: 30px; 
+            border-radius: 25px; margin-top: 20px; 
+        }
+        .contact-form input,
+        .contact-form textarea { 
+            width: 100%; padding: 10px 15px; 
+            border: 2px solid var(--p-blue); 
+            border-radius: 15px; font-size: 0.95rem; 
+            color: var(--p-text); outline: none; 
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .contact-form textarea { height: 100px; resize: none; }
+        .contact-form input:focus,
+        .contact-form textarea:focus { border-color: var(--p-heading); }
+
+        .btn-send { 
+            padding: 12px 30px; background: var(--p-heading); 
+            color: white; border: none; border-radius: 25px; 
+            font-weight: 600; font-size: 1rem; cursor: pointer; 
+        }
+        .btn-send:hover { background: #a0606e; }
+
+        .social-links { margin-top: 20px; }
+        .btn { display: inline-block; padding: 12px 30px; margin: 6px; background: white; color: var(--p-heading); text-decoration: none; border-radius: 25px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="flex">
+        <div class="hero-left">
+            <h1>Durgude Shreya</h1>
+            <p class="quote">"An engineer is someone who can do for one rupee what any fool can do for ten — and I'm here to find what no one's even thought to build yet."</p>
+            <p>I am a <strong>curious explorer</strong> at heart. Every line of code is a new journey, and every challenge is an opportunity to learn.</p>
+        </div>
+        <div class="hero-right">
+            <img src="Profile.png" class="pfp">
+            <p style="margin-top:15px; font-weight:600;">1st Year Computer Engineering<br>MITAOE</p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section>
+        <h2 style="color: var(--p-heading); margin-bottom: 25px;">Technical Skills</h2>
+        <div class="grid">
+            <div class="skill">C</div><div class="skill">Python</div><div class="skill">Java</div>
+            <div class="skill">JavaScript</div><div class="skill">CSS</div><div class="skill">HTML</div>
+            <div class="skill" style="border-color: var(--p-pink);">Data Viz</div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section>
+        <h2 style="color: var(--p-heading); margin-bottom: 10px;">My Achievements</h2>
+
+        <!-- Anthropic Certificates -->
+        <p class="cert-category">Anthropic</p>
+        <div class="cert-grid">
+            <a href="#c1" class="cert-item"><span class="cert-thumb"><img src="Claude_101.jpeg"></span><span class="cert-name">Claude 101</span></a>
+            <a href="#c5" class="cert-item"><span class="cert-thumb"><img src="Al Fluency for students.jpeg"></span><span class="cert-name">AI Fluency for Students</span></a>
+            <a href="#c6" class="cert-item"><span class="cert-thumb"><img src="Al Fluency for nonprofits.jpeg"></span><span class="cert-name">AI Fluency for Nonprofits</span></a>
+            <a href="#c7" class="cert-item"><span class="cert-thumb"><img src="Al Fluency: Framework & Foundations.jpeg"></span><span class="cert-name">AI Fluency: Framework & Foundations</span></a>
+            <a href="#c9" class="cert-item"><span class="cert-thumb"><img src="Introduction to agent skills.jpeg"></span><span class="cert-name">Introduction to Agent Skills</span></a>
+            <a href="#c10" class="cert-item"><span class="cert-thumb"><img src="Introduction to Model Context Protocol.jpeg"></span><span class="cert-name">Introduction to MCP</span></a>
+            <a href="#c12" class="cert-item"><span class="cert-thumb"><img src="Claude Code in Action.jpeg"></span><span class="cert-name">Claude Code in Action</span></a>
+            <a href="#c13" class="cert-item"><span class="cert-thumb"><img src="Claude with the Anthropic API.jpeg"></span><span class="cert-name">Claude with the Anthropic API</span></a>
+        </div>
+
+        <!-- Programming Certificates -->
+        <p class="cert-category">Programming</p>
+        <div class="cert-grid">
+            <a href="#c3" class="cert-item"><span class="cert-thumb"><img src="Learn JavaScript.jpeg"></span><span class="cert-name">Learn JavaScript</span></a>
+            <a href="#c8" class="cert-item"><span class="cert-thumb"><img src="Python Essentials 2.jpeg"></span><span class="cert-name">Python Essentials 2</span></a>
+            <a href="#c11" class="cert-item"><span class="cert-thumb"><img src="Python Essentials 1.jpeg"></span><span class="cert-name">Python Essentials 1</span></a>
+            <a href="#c14" class="cert-item"><span class="cert-thumb"><img src="Data Visualization.jpeg"></span><span class="cert-name">Data Visualization</span></a>
+        </div>
+
+        <!-- Professional Development Certificates -->
+        <p class="cert-category">Professional Development</p>
+        <div class="cert-grid">
+            <a href="#c2" class="cert-item"><span class="cert-thumb"><img src="Career Management Essentials.jpeg"></span><span class="cert-name">Career Management Essentials</span></a>
+            <a href="#c4" class="cert-item"><span class="cert-thumb"><img src="Digital 101.jpeg"></span><span class="cert-name">Digital 101</span></a>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="c1" class="modal"><a href="#" class="close">&times;</a><img src="Claude_101.jpeg"></div>
+    <div id="c2" class="modal"><a href="#" class="close">&times;</a><img src="Career Management Essentials.jpeg"></div>
+    <div id="c3" class="modal"><a href="#" class="close">&times;</a><img src="Learn JavaScript.jpeg"></div>
+    <div id="c4" class="modal"><a href="#" class="close">&times;</a><img src="Digital 101.jpeg"></div>
+    <div id="c5" class="modal"><a href="#" class="close">&times;</a><img src="Al Fluency for students.jpeg"></div>
+    <div id="c6" class="modal"><a href="#" class="close">&times;</a><img src="Al Fluency for nonprofits.jpeg"></div>
+    <div id="c7" class="modal"><a href="#" class="close">&times;</a><img src="Al Fluency: Framework & Foundations.jpeg"></div>
+    <div id="c8" class="modal"><a href="#" class="close">&times;</a><img src="Python Essentials 2.jpeg"></div>
+    <div id="c9" class="modal"><a href="#" class="close">&times;</a><img src="Introduction to agent skills.jpeg"></div>
+    <div id="c10" class="modal"><a href="#" class="close">&times;</a><img src="Introduction to Model Context Protocol.jpeg"></div>
+    <div id="c11" class="modal"><a href="#" class="close">&times;</a><img src="Python Essentials 1.jpeg"></div>
+    <div id="c12" class="modal"><a href="#" class="close">&times;</a><img src="Claude Code in Action.jpeg"></div>
+    <div id="c13" class="modal"><a href="#" class="close">&times;</a><img src="Claude with the Anthropic API.jpeg"></div>
+    <div id="c14" class="modal"><a href="#" class="close">&times;</a><img src="Data Visualization.jpeg"></div>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2>Let's Connect</h2>
+
+        <!-- mailto form: opens visitor's email app with pre-filled fields, sends to your address -->
+        <form class="contact-form" action="mailto:durgudeshreya9@gmail.com" method="GET" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="from" placeholder="Your Email" required>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="body" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn-send">Send Message</button>
+        </form>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/shreya-durgude-8b3672382" target="_blank" class="btn">LinkedIn</a>
+        </div>
+    </section>
+
+</body>
+</html>
